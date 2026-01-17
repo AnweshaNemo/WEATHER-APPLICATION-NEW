@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <span>🌦 Weather App</span>
+    <a href="index.html">Home</a>
+</nav>
+
+<div class="container">
+    <h2>💬 Feedback</h2>
+    <p>We value your feedback</p>
+
+    
+    <form id="contactForm">
+
+        <input type="text" name="name" id="name" placeholder="Your Name" required>
+
+        <input type="email" name="email" id="email" placeholder="Your Email" required>
+
+        <textarea name="feedback"
+                  id="feedback"
+                  placeholder="Your Feedback"
+                  maxlength="200"
+                  oninput="countChar()"
+                  required></textarea>
+
+        <small id="charCount">0 / 200</small>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="successMsg" class="success"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

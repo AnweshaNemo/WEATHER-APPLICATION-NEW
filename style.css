@@ -1,0 +1,304 @@
+/* ===============================
+   ROOT VARIABLES
+================================ */
+:root {
+    --bg-gradient: linear-gradient(135deg, #b7fff2, #9face6);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --text-color: #222;
+    --accent: #4facfe;
+}
+
+body.dark {
+    --bg-gradient: linear-gradient(135deg, #141E30, #243B55);
+    --card-bg: rgba(30, 30, 30, 0.95);
+    --text-color: #f1f1f1;
+}
+
+/* ===============================
+   GLOBAL
+================================ */
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    transition: background 0.8s ease, color 0.3s ease;
+}
+
+/* ===============================
+   NAVBAR
+================================ */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 26px;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+}
+
+nav span {
+    font-size: 22px;
+    font-weight: bold;
+    color: #020202;
+}
+
+nav a {
+    color: black;
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background: currentColor;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+body.dark nav span,
+body.dark nav a {
+    color: white;
+}
+
+nav button {
+    background: rgba(57, 179, 236, 0.25);
+    border: none;
+    color: white;
+    font-size: 18px;
+    padding: 7px 11px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+nav button:hover {
+    transform: rotate(20deg) scale(1.1);
+    background: rgba(255,255,255,0.35);
+    box-shadow: 0 0 12px rgba(255,255,255,0.6);
+}
+
+/* ===============================
+   MAIN CARD
+================================ */
+.container {
+    width: 90%;
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 28px;
+    background: var(--card-bg);
+    border-radius: 22px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    text-align: center;
+    backdrop-filter: blur(12px);
+    animation: fadeSlide 0.8s ease;
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===============================
+   FORMS
+================================ */
+.container form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+}
+
+.container form input,
+.container form textarea,
+#city {
+    width: 80%;
+    padding: 13px;
+    font-size: 15px;
+    border-radius: 14px;
+    border: 1px solid #ccc;
+    outline: none;
+    background: rgba(255,255,255,0.85);
+    transition: all 0.3s ease;
+}
+
+.container form textarea {
+    height: 90px;
+    resize: none;
+}
+
+/* input focus glow */
+.container form input:focus,
+.container form textarea:focus,
+#city:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.25);
+    background: #fff;
+}
+
+/* character count */
+#charCount {
+    width: 80%;
+    text-align: right;
+    font-size: 12px;
+    color: #555;
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+.container button,
+.container form button {
+    margin-top: 12px;
+    padding: 13px 26px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    background-size: 200% 200%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: gradientMove 3s ease infinite;
+}
+
+.container button:hover,
+.container form button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.3);
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===============================
+   WEATHER INFO
+================================ */
+.weather {
+    margin-top: 25px;
+    padding: 10px;
+    border-radius: 18px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+}
+/* ===== Dark mode city input text fix ===== */
+body.dark #city {
+    color: #000;                 /* typed city name black */
+    background: #ffffff;         /* input background white */
+}
+
+body.dark #city::placeholder {
+    color: #555;                 /* placeholder readable */
+}
+
+.weather.show {
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow: 0 0 25px rgba(79, 172, 254, 0.35);
+}
+
+#cityName {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    border-bottom: 2px solid currentColor;
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+.weather img {
+    width: 90px;
+    margin: 10px 0;
+}
+
+#temp {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+#desc {
+    font-size: 18px;
+    text-transform: capitalize;
+    margin-bottom: 10px;
+}
+
+#humidity, #wind {
+    font-size: 16px;
+    margin: 4px 0;
+}
+
+/* ===============================
+   SUCCESS MESSAGE
+================================ */
+.success {
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #2ecc71;
+    animation: popFade 0.6s ease;
+}
+
+@keyframes popFade {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ===============================
+   DARK MODE EXTRA
+================================ */
+body.dark .container {
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+}
+
+body.dark input,
+body.dark textarea {
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .container {
+        margin: 40px auto;
+    }
+
+    .container form input,
+    .container form textarea,
+    #city {
+        width: 95%;
+    }
+}
